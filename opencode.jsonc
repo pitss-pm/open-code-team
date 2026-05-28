@@ -1,0 +1,37 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  "command": {
+    "teamwork": {
+      "description": "Spin up the full product team (PM, Designer, Senior Engineer, QA) to collaboratively find bugs, gaps, and enhancements across the current project.",
+      "prompt": "Run the full product team workflow from the teamwork skill. Ensure agents/notes/ and ACTION_ITEMS.md exist in the project root, then launch all 4 sub-agents (product-manager, designer, senior-engineer, qa) concurrently. Have them explore the product, document findings in agents/notes/, collaborate in ACTION_ITEMS.md using * for active items, then synthesize results."
+    }
+  },
+
+  "skills": {
+    "paths": [".opencode/skills"]
+  },
+
+  "agent": {
+    "product-manager": {
+      "mode": "subagent",
+      "description": "Product Manager — owns product vision, identifies gaps, prioritizes features, coordinates the team.",
+      "permission": { "read": "allow", "edit": "ask", "bash": "ask" }
+    },
+    "designer": {
+      "mode": "subagent",
+      "description": "Designer — reviews UX/UI across platforms, checks consistency and accessibility.",
+      "permission": { "read": "allow", "edit": "ask", "bash": "ask" }
+    },
+    "senior-engineer": {
+      "mode": "subagent",
+      "description": "Senior Engineer — reviews code quality, fixes bugs, addresses tech debt.",
+      "permission": { "read": "allow", "edit": "allow", "bash": "allow" }
+    },
+    "qa": {
+      "mode": "subagent",
+      "description": "QA Engineer — tests all platforms, reports bugs, tracks regression.",
+      "permission": { "read": "allow", "edit": "ask", "bash": "ask" }
+    }
+  }
+}
