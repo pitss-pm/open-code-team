@@ -19,7 +19,7 @@ Clone or copy this repo into your project:
 
 ```bash
 # From your project root:
-git clone https://github.com/your-org/open-code-team.git .opencode/skills/teamwork
+git clone https://github.com/pitss-pm/open-code-team.git .opencode/skills/teamwork
 ```
 
 Or copy manually:
